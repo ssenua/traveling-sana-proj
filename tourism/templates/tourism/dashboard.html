@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Dashboard</title>
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+        form { margin-bottom: 1.5rem; }
+        input, button { padding: 0.4rem 0.6rem; margin-right: 0.5rem; }
+        .cards { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+        .card { flex: 1 1 160px; border: 1px solid #ddd; border-radius: 8px; padding: 1rem; }
+        .card strong { display: block; font-size: 1.5rem; margin-top: 0.4rem; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid #eee; }
+        .error { color: #b00020; }
+    </style>
+</head>
+<body>
+    <h1>Manager Dashboard</h1>
+
+    <form method="get">
+        <label>From <input type="date" name="start" value="{{ report.start|date:'Y-m-d' }}{% if not report %}{{ request.GET.start }}{% endif %}"></label>
+        <label>To <input type="date" name="end" value="{{ report.end|date:'Y-m-d' }}{% if not report %}{{ request.GET.end }}{% endif %}"></label>
+        <button type="submit">Show report</button>
+    </form>
+
+    {% if errors %}
+        <p class="error">{{ errors }}</p>
+    {% else %}
+        <div class="cards">
+            <div class="card">Total bookings<strong>{{ report.total_bookings }}</strong></div>
+            <div class="card">Confirmed<strong>{{ report.confirmed_bookings }}</strong></div>
+            <div class="card">Cancelled<strong>{{ report.cancelled_bookings }}</strong></div>
+            <div class="card">Cancellation rate<strong>{{ report.cancellation_rate }}%</strong></div>
+            <div class="card">Revenue<strong>{{ report.revenue }}</strong></div>
+        </div>
+
+        <h2>Most popular destinations</h2>
+        <table>
+            <thead>
+                <tr><th>Place</th><th>City</th><th>Bookings</th><th>Travelers</th></tr>
+            </thead>
+            <tbody>
+                {% for item in report.top_destinations %}
+                    <tr>
+                        <td>{{ item.place }}</td>
+                        <td>{{ item.city }}</td>
+                        <td>{{ item.bookings }}</td>
+                        <td>{{ item.travelers }}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="4">No bookings in this period.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+</body>
+</html>
