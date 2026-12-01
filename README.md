@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Sana
 
 A Django project I use to practice building a real site. It started as a plain website built from an HTML template (home, about, contact and blog pages) and grew a tourism booking API on top.
@@ -90,3 +91,6 @@ Most of the tests are for the tourism app (booking limits, discounts, permission
 - `/test/`, `/sana/` and `/test_do/` are leftover practice pages and can go.
 - The `discription` field on the contact model is misspelled. Fixing it needs a migration and a template change.
 - The blog pages aren't connected to a database yet.
+=======
+# traveling-sana-proj
+>>>>>>> 456d8f192f62ead1e4253b52e68276759d1d3762
